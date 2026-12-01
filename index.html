@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #0b0f19;
+    --card: #151c2c;
+    --primary: #00e5ff;
+    --text: #ffffff;
+    --muted: #a0aec0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    background: rgba(11,15,25,.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid #263044;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.menu {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 650px;
+}
+
+.home-content h3 {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.home-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.home-content h1 span,
+.highlight {
+    color: var(--primary);
+}
+
+.home-content p {
+    color: var(--muted);
+    margin: 20px 0;
+}
+
+.profile {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 5px solid var(--primary);
+    box-shadow: 0 0 40px rgba(0,229,255,.2);
+    object-fit: cover;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--primary);
+    color: #071019;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px var(--primary);
+}
+
+.heading {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+}
+
+.skills-grid,
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.skill, .project, .contact-card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #263044;
+    transition: .3s;
+}
+
+.skill:hover, .project:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+}
+
+.skill h3, .project h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.skill p, .project p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project a {
+    color: var(--primary);
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #263044;
+    border-radius: 8px;
+    background: var(--card);
+    color: white;
+    font-family: inherit;
+}
+
+.contact-container textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+.contact-container button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--card);
+    color: var(--muted);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        padding: 20px;
+    }
+
+    nav.show {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 12px 0;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    section {
+        padding: 90px 6%;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .profile {
+        width: 210px;
+        height: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyPortfolio.</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+    <div class="home-content">
+        <h3>Hello, I'm</h3>
+        <h1>Your <span>Name</span></h1>
+        <h3>I'm a <span class="highlight" id="typing"></span></h3>
+
+        <p>
+            I am a passionate developer who loves creating
+            beautiful, responsive and user-friendly websites.
+            Welcome to my personal portfolio!
+        </p>
+
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
+
+    <img class="profile"
+         src="https://placehold.co/400x400/151c2c/00e5ff?text=Your+Photo"
+         alt="Profile Photo">
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="heading">About <span class="highlight">Me</span></h2>
+
+    <div class="about-content reveal">
+        <p>
+            I'm a creative and enthusiastic web developer.
+            I enjoy designing and developing modern websites
+            using HTML, CSS, JavaScript and other technologies.
+            My goal is to turn ideas into amazing digital experiences.
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="heading">My <span class="highlight">Skills</span></h2>
+
+    <div class="skills-grid">
+
+        <div class="skill reveal">
+            <h3>HTML5</h3>
+            <p>Building structured and semantic web pages.</p>
+        </div>
+
+        <div class="skill reveal">
+            <h3>CSS3</h3>
+            <p>Modern styling, responsive layouts and animations.</p>
+        </div>
+
+        <div class="skill reveal">
+            <h3>JavaScript</h3>
+            <p>Interactive websites and dynamic functionality.</p>
+        </div>
+
+        <div class="skill reveal">
+            <h3>React JS</h3>
+            <p>Building reusable and interactive UI components.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="heading">My <span class="highlight">Projects</span></h2>
+
+    <div class="projects-grid">
+
+        <div class="project reveal">
+            <h3>Portfolio Website</h3>
+            <p>A personal portfolio website with modern UI and responsive design.</p>
+            <a href="#">View Project →</a>
+        </div>
+
+        <div class="project reveal">
+            <h3>E-Commerce Website</h3>
+            <p>An online shopping website with product listings and shopping features.</p>
+            <a href="#">View Project →</a>
+        </div>
+
+        <div class="project reveal">
+            <h3>Weather Application</h3>
+            <p>A weather application showing live weather information.</p>
+            <a href="#">View Project →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="heading">Contact <span class="highlight">Me</span></h2>
+
+    <div class="contact-container reveal">
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="text" id="subject" placeholder="Subject" required>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> Your Name. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Mobile navigation
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("show");
+}
+
+// Typing animation
+const words = ["Web Developer", "Frontend Developer", "UI Designer"];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const currentWord = words[wordIndex];
+    const typingElement = document.getElementById("typing");
+
+    typingElement.textContent = currentWord.substring(0, charIndex);
+
+    if (!deleting && charIndex < currentWord.length) {
+        charIndex++;
+        setTimeout(typeEffect, 100);
+    } else if (deleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeEffect, 50);
+    } else {
+        deleting = !deleting;
+
+        if (!deleting) {
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+
+        setTimeout(typeEffect, 700);
+    }
+}
+
+typeEffect();
+
+// Scroll reveal animation
+function revealElements() {
+    document.querySelectorAll(".reveal").forEach(element => {
+        const position = element.getBoundingClientRect().top;
+
+        if (position < window.innerHeight - 100) {
+            element.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", revealElements);
+revealElements();
+
+// Dynamic copyright year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Contact form
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const recipient = "your-email@example.com";
+
+    const mailtoLink = "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(
+            "Name: " + name +
+            "\nEmail: " + email +
+            "\n\nMessage: " + message
+        );
+
+    window.location.href = mailtoLink;
+});
+
+</script>
+
+</body>
+</html>
